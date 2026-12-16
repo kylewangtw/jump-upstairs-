@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小朋友上樓梯｜選擇版本</title>
+<meta name="description" content="一鍵操作的爬樓梯小遊戲：復古、現代、未來復古三種版本。">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif;color:#eef2ff;background:radial-gradient(1200px 600px at 50% -10%,#3b3f86 0,#14183f 55%,#0a0c24 100%);padding:32px 16px 48px}
+header{text-align:center;max-width:720px;margin:0 auto 28px}
+h1{margin:0 0 8px;font-size:clamp(28px,6vw,44px);letter-spacing:.05em}
+header p{margin:0;opacity:.8;line-height:1.7}
+.grid{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translateY(-6px);outline:none}
+.card img{display:block;width:100%;height:260px;object-fit:cover;object-position:center 62%;background:#000}
+.card .body{padding:16px 18px 20px}
+.card h2{margin:0 0 4px;font-size:21px}
+.tag{font-size:13px;opacity:.85;margin-bottom:10px}
+.card ul{margin:0 0 16px;padding-left:18px;font-size:14px;line-height:1.7;opacity:.92}
+.play{display:inline-block;padding:9px 22px;border-radius:999px;font-weight:700}
+.retro:hover{box-shadow:0 0 0 3px #f8d030,0 14px 30px rgba(0,0,0,.5)} .retro .play{background:#f83c3c;color:#fff}
+.modern:hover{box-shadow:0 0 0 3px #ff9fb0,0 14px 30px rgba(0,0,0,.5)} .modern .play{background:linear-gradient(#ff8aa0,#ff6b81);color:#fff}
+.future:hover{box-shadow:0 0 0 2px #ff2bd6,0 0 30px rgba(255,43,214,.6)} .future .play{background:transparent;border:2px solid #2bf0ff;color:#2bf0ff;padding:7px 20px}
+section.rules{max-width:1040px;margin:34px auto 0;padding:22px 24px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);line-height:1.8;font-size:15px}
+section.rules h3{margin:0 0 8px;font-size:18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:6px 28px}
+section.rules ul{margin:0;padding-left:20px}
+footer{text-align:center;margin-top:26px;font-size:13px;opacity:.6}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧒 小朋友上樓梯</h1>
+  <p>一個按鈕就能玩。小朋友自己往前跑，你負責在樓梯前跳起來。<br>後面的崩塌線不會等人，前面的球會滾下來，三種畫風各有不同的物理手感。</p>
+</header>
+
+<main class="grid">
+  <a class="card retro" href="retro.html">
+    <img src="img/retro.jpg" alt="復古版遊戲畫面" loading="lazy">
+    <div class="body">
+      <h2>復古版</h2>
+      <div class="tag">8-bit 像素・紅白機風格</div>
+      <ul>
+        <li>180×300 低解析度畫面，像素銳利</li>
+        <li>重力大、沒有二段跳，落點乾脆</li>
+        <li>方波與三角波編曲的 8-bit 音樂</li>
+      </ul>
+      <span class="play">開始玩</span>
+    </div>
+  </a>
+  <a class="card modern" href="modern.html">
+    <img src="img/modern.jpg" alt="現代版遊戲畫面" loading="lazy">
+    <div class="body">
+      <h2>現代版</h2>
+      <div class="tag">柔和向量・視差背景</div>
+      <ul>
+        <li>空中可以再跳一次（二段跳）</li>
+        <li>起跳拉長、落地擠扁的彈性動畫</li>
+        <li>白天、夕陽、夜晚、夢幻四種場景輪替</li>
+      </ul>
+      <span class="play">開始玩</span>
+    </div>
+  </a>
+  <a class="card future" href="future.html">
+    <img src="img/future.jpg" alt="未來復古版遊戲畫面" loading="lazy">
+    <div class="body">
+      <h2>未來復古版</h2>
+      <div class="tag">Synthwave・霓虹與 CRT</div>
+      <ul>
+        <li>低重力，下落時按住可以滑翔</li>
+        <li>左邊是會閃爍的資料崩壞牆</li>
+        <li>合成器琶音與鼓點</li>
+      </ul>
+      <span class="play">開始玩</span>
+    </div>
+  </a>
+</main>
+
+<section class="rules">
+  <div class="cols">
+    <div>
+      <h3>操作</h3>
+      <ul>
+        <li>電腦：空白鍵、↑、W；手機：點螢幕</li>
+        <li>輕點跳一階，按住不放跳到兩、三階高</li>
+        <li>P / Esc 暫停，M 靜音</li>
+        <li>踩到階梯邊緣時會自動拉上去（寬容機制）</li>
+      </ul>
+    </div>
+    <div>
+      <h3>計分</h3>
+      <ul>
+        <li>每新踏上一階 +10，一次跳過多階另加 25／階</li>
+        <li>貼近階梯邊緣起跳落地：PERFECT +10</li>
+        <li>1.15 秒內連續登階累積連擊，每 3 連擊倍率 +1，最高 ×5</li>
+        <li>踩球 +100、金幣 +20（都乘以倍率）、每 25 階 +250</li>
+        <li>3 顆愛心：被球撞、掉進縫隙、被崩塌線追上都會扣一顆</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<footer>最高分記錄在瀏覽器本機，三個版本各自獨立。</footer>
+</body>
+</html>

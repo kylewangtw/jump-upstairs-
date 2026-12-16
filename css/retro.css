@@ -1,0 +1,26 @@
+:root{--page-bg:#0a0a14;--font-body:'Press Start 2P',ui-monospace,Menlo,Consolas,monospace;--lbl-size:8px;--btn-radius:0;--btn-bg:#000;--toast-size:11px;--ov-bg:rgba(8,6,28,.82);--heart-size:14px;--heart-on:#f83c3c;--heart-off:#3a3a58;--combo:#f8d030;--w:180;--h:300;
+--heart-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'><path d='M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z'/></svg>")}
+#game{image-rendering:pixelated;image-rendering:crisp-edges}
+body{font-size:10px;letter-spacing:0}
+#stage{box-shadow:0 0 0 4px #000,0 0 0 8px #f8f8f8,0 0 0 12px #000}
+#hud{color:#fff;text-shadow:2px 2px 0 #000;font-size:10px}
+.hud-top b{display:block;font-size:12px;margin-top:5px;font-weight:400}
+.heart{image-rendering:pixelated}
+.hud-btns button{border:3px solid #fff;font-size:13px;width:34px;height:34px}
+.hud-btns button:hover{background:#f8d030}
+#toast{color:#f8d030;text-shadow:2px 2px 0 #000;background:#000;border:3px solid #fff}
+.card{background:#12122e;border:4px solid #fff;box-shadow:0 0 0 4px #000;line-height:1.7}
+.card h1{font-size:15px;color:#f8d030;text-shadow:3px 3px 0 #c8402c;margin-bottom:8px;font-weight:400}
+.card .sub{font-size:8px;color:#58d8f8}
+.card ul{font-size:7.5px;line-height:2}
+.card .stats{font-size:8px}
+.btn{background:#f83c3c;border:4px solid #fff;font-size:11px;font-weight:400;box-shadow:4px 4px 0 #000;padding:10px 16px}
+.btn:hover{background:#f8d030;color:#000}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.btn.alt{background:#2860d8}
+.back{font-size:8px;color:#58d8f8;margin-top:14px}
+.best-line{font-size:8px}
+#newRecord{color:#f8d030;animation:blink .5s steps(2) infinite;margin:6px 0}
+@keyframes blink{50%{opacity:0}}
+.blink{animation:blink 1s steps(2) infinite}
+@media (max-width:480px){.card h1{font-size:13px}}

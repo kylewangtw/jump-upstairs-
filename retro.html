@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>小朋友上樓梯 · 復古版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/retro.css">
+</head>
+<body class="skin-retro">
+<div id="stage">
+  <canvas id="game"></canvas>
+  <div id="hud">
+    <div class="hud-top">
+      <div class="hud-l"><span class="lbl">分數</span><b id="score">0</b></div>
+      <div class="hud-c"><span class="lbl">階數</span><b id="floor">0</b></div>
+      <div class="hud-r"><span class="lbl">最高</span><b id="best">0</b></div>
+    </div>
+    <div id="hearts"></div>
+    <div id="combo" class="hidden"></div>
+    <div class="hud-btns">
+      <button id="btnPause" aria-label="暫停">⏸</button>
+      <button id="btnMute" aria-label="音效">🔊</button>
+    </div>
+  </div>
+  <div id="toast"></div>
+
+  <div id="overlayStart" class="overlay">
+    <div class="card">
+      <h1>小朋友<br>上樓梯</h1>
+      <p class="sub">8-BIT 像素版</p>
+      <ul>
+        <li>輕點 = 跳一階，長按 = 跳更高（兩階）</li>
+        <li>貼近階梯邊緣再起跳，拿 PERFECT 加分</li>
+        <li>踩球 +100，金幣 +20，連擊最高 ×5</li>
+        <li>左邊的崩塌線會一直追上來，別停太久</li>
+      </ul>
+      <button id="btnStart" class="btn">開始遊戲</button>
+      <div class="best-line">最高分：<b id="startBest">0</b></div>
+      <a class="back" href="./">← 選擇其他版本</a>
+    </div>
+  </div>
+
+  <div id="overlayPause" class="overlay hidden">
+    <div class="card">
+      <h1>暫停</h1>
+      <button id="btnResume" class="btn">繼續</button>
+      <a class="back" href="./">← 回到選單</a>
+    </div>
+  </div>
+
+  <div id="overlayOver" class="overlay hidden">
+    <div class="card">
+      <h1>遊戲結束</h1>
+      <div id="newRecord" class="hidden">★ 新紀錄 ★</div>
+      <div class="stats">
+        <div>分數 <b id="finalScore">0</b></div>
+        <div>最高 <b id="finalBest">0</b></div>
+        <div>階數 <b id="finalFloor">0</b></div>
+        <div>金幣 <b id="finalCoins">0</b></div>
+        <div>踩球 <b id="finalStomp">0</b></div>
+      </div>
+      <button id="btnRestart" class="btn">再玩一次</button>
+      <a class="btn alt" href="./">換版本</a>
+    </div>
+  </div>
+</div>
+<script src="js/engine.js"></script>
+<script src="js/skin-retro.js"></script>
+</body>
+</html>

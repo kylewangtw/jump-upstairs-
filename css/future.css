@@ -1,0 +1,24 @@
+:root{--page-bg:#05000f;--font-body:'Orbitron','Share Tech Mono',ui-monospace,'PingFang TC','Noto Sans TC','Microsoft JhengHei',monospace;--lbl-size:10px;--btn-bg:rgba(5,0,20,.7);--heart-size:18px;--heart-on:#ff2bd6;--heart-off:rgba(255,43,214,.18);--combo:#ffe14a;--ov-bg:rgba(5,0,18,.78);--w:360;--h:600;--toast-size:18px;--energy:linear-gradient(90deg,#2bf0ff,#b6ff3b);
+--heart-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 21l-9-9V7l4-3 5 4 5-4 4 3v5z'/></svg>")}
+#stage{box-shadow:0 0 0 2px #ff2bd6,0 0 28px #ff2bd6,0 0 60px rgba(43,240,255,.4)}
+@media (max-width:520px){#stage{box-shadow:none}}
+#hud{color:#2bf0ff;text-shadow:0 0 8px #2bf0ff}
+.lbl{letter-spacing:.2em;color:#ff2bd6;text-shadow:0 0 8px #ff2bd6}
+.hud-top b{font-size:20px;font-weight:700;line-height:1.2}
+.hud-btns button{border:1px solid #2bf0ff;box-shadow:0 0 10px rgba(43,240,255,.5);border-radius:6px}
+#hearts{filter:drop-shadow(0 0 6px #ff2bd6)}
+#combo{font-size:14px;text-shadow:0 0 10px #ffe14a;letter-spacing:.1em}
+#energyWrap{border:1px solid rgba(43,240,255,.6);box-shadow:0 0 8px rgba(43,240,255,.4);background:rgba(5,0,20,.6);border-radius:2px}
+#energyWrap::before{content:'';}
+#energy{box-shadow:0 0 8px #2bf0ff;border-radius:0}
+#toast{color:#ffe14a;border:1px solid #ffe14a;background:rgba(5,0,20,.85);text-shadow:0 0 10px #ffe14a;box-shadow:0 0 20px rgba(255,225,74,.5);letter-spacing:.1em}
+.card{background:rgba(10,3,30,.9);border:1px solid #2bf0ff;box-shadow:0 0 24px rgba(43,240,255,.5),inset 0 0 24px rgba(255,43,214,.15);color:#d8f8ff}
+.card h1{font-size:24px;letter-spacing:.08em;color:#fff;text-shadow:0 0 6px #ff2bd6,0 0 18px #ff2bd6,0 0 30px #2bf0ff}
+.card .sub{color:#2bf0ff;text-shadow:0 0 8px #2bf0ff;letter-spacing:.12em;font-size:.8em}
+.card .stats b{color:#ffe14a}
+.btn{background:transparent;border:2px solid #ff2bd6;color:#ff2bd6;text-shadow:0 0 8px #ff2bd6;box-shadow:0 0 14px rgba(255,43,214,.6),inset 0 0 14px rgba(255,43,214,.3);letter-spacing:.2em;font-size:15px;border-radius:4px}
+.btn:hover{background:#ff2bd6;color:#05000f;text-shadow:none}
+.btn.alt{border-color:#2bf0ff;color:#2bf0ff;text-shadow:0 0 8px #2bf0ff;box-shadow:0 0 14px rgba(43,240,255,.6),inset 0 0 14px rgba(43,240,255,.3)}
+.btn.alt:hover{background:#2bf0ff;color:#05000f}
+.back{color:#2bf0ff}
+#newRecord{color:#ffe14a;text-shadow:0 0 10px #ffe14a;letter-spacing:.2em;margin:4px 0;animation:pulse .5s ease-in-out infinite alternate}

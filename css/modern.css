@@ -1,0 +1,20 @@
+:root{--page-bg:linear-gradient(#cfeaff,#fdf2e9);--font-body:'Nunito','PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif;--lbl-size:11px;--btn-bg:rgba(255,255,255,.55);--heart-size:20px;--heart-on:#ff6b81;--heart-off:rgba(255,255,255,.4);--combo:#ff9f43;--ov-bg:rgba(30,40,90,.45);--w:360;--h:600;--toast-size:20px;
+--heart-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.800-8 11-8 11z'/></svg>")}
+body{background:var(--page-bg)}
+#stage{border-radius:22px;box-shadow:0 18px 50px rgba(40,60,120,.35)}
+@media (max-width:520px){#stage{border-radius:0;box-shadow:none}}
+#hud{color:#2b3a67}
+.hud-top>div{background:rgba(255,255,255,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:6px 12px;border-radius:14px;box-shadow:0 2px 8px rgba(40,60,120,.12);min-width:62px}
+.hud-top b{font-size:20px;font-weight:900;line-height:1.1}
+.hud-btns button{backdrop-filter:blur(6px);box-shadow:0 2px 8px rgba(40,60,120,.18)}
+#hearts{padding-left:4px;filter:drop-shadow(0 2px 3px rgba(40,60,120,.25))}
+#combo{font-size:15px;text-shadow:0 2px 0 #fff}
+#toast{background:#fff;color:#ff6b81;border-radius:30px;box-shadow:0 6px 20px rgba(40,60,120,.3)}
+.card{background:#fff;color:#2b3a67;border-radius:26px;box-shadow:0 20px 50px rgba(20,30,80,.35)}
+.card h1{font-size:30px;font-weight:900;background:linear-gradient(90deg,#ff6b81,#ff9f43);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card .stats b{color:#ff6b81}
+.btn{background:linear-gradient(180deg,#ff8aa0,#ff6b81);color:#fff;border-radius:30px;font-size:17px;box-shadow:0 5px 0 #d84a63,0 10px 18px rgba(255,107,129,.4);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d84a63}
+.btn.alt{background:linear-gradient(180deg,#8fd0ff,#5fb2f0);box-shadow:0 5px 0 #3d8fcc}
+.back{color:#6a78a8}
+#newRecord{display:inline-block;background:#ffd84a;color:#7a5200;border-radius:20px;padding:3px 14px;font-weight:900;margin:4px 0}
