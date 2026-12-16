@@ -179,7 +179,7 @@
     this.el = {};
     ['score', 'floor', 'best', 'hearts', 'combo', 'energy', 'energyWrap', 'toast', 'stage',
      'overlayStart', 'overlayOver', 'overlayPause', 'finalScore', 'finalFloor', 'finalBest',
-     'newRecord', 'btnMute', 'btnPause', 'startBest', 'finalCoins', 'finalStomp'
+     'newRecord', 'btnMute', 'btnPause', 'btnTilt', 'tiltWrap', 'tiltDot', 'startBest', 'finalCoins', 'finalStomp'
     ].forEach(function (k) { self.el[k] = document.getElementById(k); });
 
     this.best = 0;
@@ -189,11 +189,18 @@
     this.held = false;
     this.buffer = 0;
     this._hud = {};
+    // 傾斜控制（陀螺儀 / 鍵盤 ←→）：影響跑步速度
+    this.tiltOn = false;
+    try { this.tiltOn = localStorage.getItem('jumpUpstairs.tilt') === '1'; } catch (e) { /* ignore */ }
+    this.gyro = 0; this.keyTilt = 0; this.tiltSm = 0; this.tiltBase = null;
+    this.gyroSeen = false; this.gyroListening = false; this.wakeLock = null;
     this.reset();
     this.bindInput();
     if (skin.init) skin.init(this);
     this.updateHud(true);
     this.updateMuteBtn();
+    if (this.tiltOn) this.enableTilt(true, true);
+    this.updateTiltBtn();
     if (this.el.startBest) this.el.startBest.textContent = this.best;
 
     this.last = performance.now();
@@ -310,9 +317,13 @@
       else if (e.code === 'Enter') { e.preventDefault(); self.primary(); }
       else if (e.code === 'Escape' || e.code === 'KeyP') { self.togglePause(); }
       else if (e.code === 'KeyM') { self.toggleMute(); }
+      else if (e.code === 'ArrowLeft' || e.code === 'KeyA') { self.keyTilt = -1; }
+      else if (e.code === 'ArrowRight' || e.code === 'KeyD') { self.keyTilt = 1; }
     });
     global.addEventListener('keyup', function (e) {
       if (isJumpKey(e)) self.release();
+      else if ((e.code === 'ArrowLeft' || e.code === 'KeyA') && self.keyTilt < 0) self.keyTilt = 0;
+      else if ((e.code === 'ArrowRight' || e.code === 'KeyD') && self.keyTilt > 0) self.keyTilt = 0;
     });
     var stage = this.el.stage || this.canvas;
     stage.addEventListener('pointerdown', function (e) {
@@ -335,6 +346,7 @@
     bind('btnResume', function () { self.togglePause(false); });
     bind('btnMute', function () { self.toggleMute(); });
     bind('btnPause', function () { self.togglePause(); });
+    bind('btnTilt', function () { self.toggleTilt(); });
   };
 
   Game.prototype.primary = function () {
@@ -359,6 +371,10 @@
     this.snd.unlock();
     this.reset();
     this.state = 'play';
+    this.tiltBase = null; this.tiltSm = 0;
+    if (this.tiltOn) this.enableTilt(true, true);
+    this.requestWake();
+    try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('portrait').catch(function () {}); } catch (e) { /* ignore */ }
     this.setOverlay(false, false, false);
     this.snd.tempoMul = 1;
     this.snd.startMusic(this.skin.music);
@@ -375,10 +391,74 @@
       this.setOverlay(false, false, true);
     } else if (!want && this.state === 'paused') {
       this.state = 'play';
+      this.tiltBase = null;
       this.snd.startMusic(this.skin.music);
       this.setOverlay(false, false, false);
       this.last = performance.now();
     }
+  };
+
+  Game.prototype.requestWake = function () {
+    var self = this;
+    try {
+      if (navigator.wakeLock && !this.wakeLock) {
+        navigator.wakeLock.request('screen').then(function (l) {
+          self.wakeLock = l;
+          l.addEventListener('release', function () { self.wakeLock = null; });
+        }).catch(function () {});
+      }
+    } catch (e) { /* ignore */ }
+  };
+
+  Game.prototype.onOrient = function (e) {
+    if (e.gamma == null && e.beta == null) return;
+    this.gyroSeen = true;
+    var ang = (screen.orientation && typeof screen.orientation.angle === 'number') ? screen.orientation.angle : (global.orientation || 0);
+    var raw;
+    if (ang === 90) raw = -(e.beta || 0);
+    else if (ang === 270 || ang === -90) raw = (e.beta || 0);
+    else if (ang === 180) raw = -(e.gamma || 0);
+    else raw = e.gamma || 0;
+    if (this.tiltBase === null) this.tiltBase = raw;
+    var d = (raw - this.tiltBase) / 22;
+    if (Math.abs(d) < 0.12) d = 0;
+    this.gyro = clamp(d, -1, 1);
+  };
+
+  // 開啟 / 關閉傾斜控制；iOS 需要在使用者手勢內取得動作感應權限
+  Game.prototype.enableTilt = function (on, quiet) {
+    var self = this;
+    var done = function (granted) {
+      self.tiltOn = !!(on && granted);
+      if (self.tiltOn && !self.gyroListening) {
+        global.addEventListener('deviceorientation', function (e) { self.onOrient(e); });
+        self.gyroListening = true;
+      }
+      self.tiltBase = null;
+      try { localStorage.setItem('jumpUpstairs.tilt', self.tiltOn ? '1' : '0'); } catch (e) { /* ignore */ }
+      self.updateTiltBtn();
+      if (self.tiltOn && !quiet) {
+        self.toast('傾斜控制開啟：左傾減速、右傾加速');
+        setTimeout(function () {
+          if (self.tiltOn && !self.gyroSeen) self.toast('沒有偵測到陀螺儀（電腦可用 ←/→ 鍵）');
+        }, 2200);
+      }
+    };
+    if (!on) { done(false); return; }
+    var DOE = global.DeviceOrientationEvent;
+    if (DOE && typeof DOE.requestPermission === 'function') {
+      DOE.requestPermission().then(function (r) {
+        if (r === 'denied' && !quiet) self.toast('未取得動作感應權限，請到瀏覽器設定允許');
+        done(r !== 'denied');
+      }).catch(function () { done(false); });
+    } else done(true);
+  };
+
+  Game.prototype.toggleTilt = function () { this.enableTilt(!this.tiltOn, false); };
+
+  Game.prototype.updateTiltBtn = function () {
+    if (this.el.btnTilt) this.el.btnTilt.classList.toggle('on', this.tiltOn);
+    if (this.el.tiltWrap) this.el.tiltWrap.classList.toggle('hidden', !this.tiltOn);
   };
 
   Game.prototype.toggleMute = function () {
@@ -675,7 +755,9 @@
       if (c.vy > 105) c.vy = 105;
     }
 
-    c.vx = run;
+    var tl = this.keyTilt || (this.tiltOn ? this.gyro : 0);
+    this.tiltSm += (tl - this.tiltSm) * Math.min(1, dt * 10);
+    c.vx = run * (this.tiltSm < 0 ? 1 + this.tiltSm * 0.65 : 1 + this.tiltSm * 0.4);
     var wasGrounded = c.grounded;
     var land = this.moveBody(c, dt, gMul, true);
     if (land) {
@@ -908,6 +990,10 @@
         e.combo.classList.toggle('hidden', !cm);
       }
       h.mult = cm;
+    }
+    if (e.tiltDot) {
+      var tp = Math.round(50 + this.tiltSm * 50);
+      if (h.tilt !== tp) { e.tiltDot.style.left = tp + '%'; h.tilt = tp; }
     }
     if (e.energy && this.cfg.glide) {
       var pct = Math.round(clamp(this.c.glideE / this.cfg.glide, 0, 1) * 100);

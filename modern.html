@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#8fd3ff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="上樓梯">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>小朋友上樓梯 · 現代版</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +29,9 @@
     </div>
     <div id="hearts"></div>
     <div id="combo" class="hidden"></div>
+    <div id="tiltWrap" class="hidden"><span>慢</span><div class="track"><i id="tiltDot"></i></div><span>快</span></div>
     <div class="hud-btns">
+      <button id="btnTilt" aria-label="傾斜控制" title="陀螺儀：左傾減速、右傾加速">📱</button>
       <button id="btnPause" aria-label="暫停">⏸</button>
       <button id="btnMute" aria-label="音效">🔊</button>
     </div>
@@ -38,6 +47,7 @@
         <li>空中再點一下可以二段跳</li>
         <li>貼近階梯邊緣起跳 = PERFECT，連擊最高 ×5</li>
         <li>踩球 +100，金幣 +20，彈簧一次飛過好幾階</li>
+        <li>📱 手機可按右側 📱 開啟陀螺儀：左傾減速、右傾加速（電腦用 ←/→）</li>
         <li>左邊的崩塌線會一直追上來，別停太久</li>
       </ul>
       <button id="btnStart" class="btn">開始遊戲</button>
@@ -70,6 +80,7 @@
     </div>
   </div>
 </div>
+<script src="js/pwa.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/skin-modern.js"></script>
 </body>

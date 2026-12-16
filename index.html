@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小朋友上樓梯｜選擇版本</title>
+<meta name="theme-color" content="#14183f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="上樓梯">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="description" content="一鍵操作的爬樓梯小遊戲：復古、現代、未來復古三種版本。">
 <style>
 *{box-sizing:border-box}
@@ -28,12 +35,21 @@ section.rules h3{margin:0 0 8px;font-size:18px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:6px 28px}
 section.rules ul{margin:0;padding-left:20px}
 footer{text-align:center;margin-top:26px;font-size:13px;opacity:.6}
+.install{max-width:720px;margin:16px auto 0;text-align:center;font-size:14px}
+.install button{font:inherit;font-weight:700;padding:9px 22px;border-radius:999px;border:2px solid #8fd3ff;background:transparent;color:#8fd3ff;cursor:pointer}
+.install .ok{color:#9be29b;margin-top:8px}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
 <header>
   <h1>🧒 小朋友上樓梯</h1>
   <p>一個按鈕就能玩。小朋友自己往前跑，你負責在樓梯前跳起來。<br>後面的崩塌線不會等人，前面的球會滾下來，三種畫風各有不同的物理手感。</p>
+  <div class="install">
+    <button id="btnInstall" class="hidden">📲 安裝到主畫面</button>
+    <div id="iosHint" class="hidden">iPhone / iPad：點 Safari 下方的「分享」→「加入主畫面」</div>
+    <div id="offlineState" class="ok hidden"></div>
+  </div>
 </header>
 
 <main class="grid">
@@ -85,6 +101,7 @@ footer{text-align:center;margin-top:26px;font-size:13px;opacity:.6}
       <ul>
         <li>電腦：空白鍵、↑、W；手機：點螢幕</li>
         <li>輕點跳一階，按住不放跳到兩、三階高</li>
+        <li>手機：按遊戲右側 📱 開啟陀螺儀，左傾減速、右傾加速；電腦用 ←/→</li>
         <li>P / Esc 暫停，M 靜音</li>
         <li>踩到階梯邊緣時會自動拉上去（寬容機制）</li>
       </ul>
@@ -102,5 +119,6 @@ footer{text-align:center;margin-top:26px;font-size:13px;opacity:.6}
   </div>
 </section>
 <footer>最高分記錄在瀏覽器本機，三個版本各自獨立。</footer>
+<script src="js/pwa.js"></script>
 </body>
 </html>
