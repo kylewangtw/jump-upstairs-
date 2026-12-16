@@ -35,6 +35,8 @@ python3 -m http.server 8000
 ```
 然後開 http://localhost:8000 。
 
-## 部署
-推到 `main` 會由 `.github/workflows/pages.yml` 自動部署到 GitHub Pages
-（repo 的 Settings → Pages → Source 選 **GitHub Actions**）。
+## 部署（GitHub Pages）
+純靜態檔案，不需要建置。到 repo 的 **Settings → Pages**，Source 選 **Deploy from a branch**，
+Branch 選 `main`、資料夾選 `/ (root)`，儲存後約一分鐘上線：
+
+https://kylewangtw.github.io/jump-upstairs-/
